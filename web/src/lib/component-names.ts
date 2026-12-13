@@ -21,6 +21,7 @@ export const COMPONENT_NAMES = [
   'opportunities-band',
   'admissions-panel',
   'incentive-highlights',
+  'highlight',
   'audience-cards',
   'programme-cards',
   'key-facts',

@@ -274,6 +274,7 @@ function ProjectList({ rows, attrs }: { rows: Row[]; attrs: Attrs }) {
                 ? (str(row, 'status') as ProjectStatus)
                 : undefined
               const href = projectHref(row)
+              const website = publicText(str(row, 'website'))
               const Title = nested ? 'h3' : 'h2'
               return (
                 <li key={str(row, 'id')}>
@@ -308,6 +309,13 @@ function ProjectList({ rows, attrs }: { rows: Row[]; attrs: Attrs }) {
                           <Marked value={str(row, 'summary')} />
                         </p>
                       ) : null}
+                      {website ? (
+                        <p className="mt-2">
+                          <A className="text-sm text-primary" href={website}>
+                            Project website
+                          </A>
+                        </p>
+                      ) : null}
                       <div className="mt-3">
                         <ul className="flex list-none flex-wrap gap-2 p-0">
                           {stringList(row.faculty).map((name) => {
@@ -333,7 +341,7 @@ function ProjectList({ rows, attrs }: { rows: Row[]; attrs: Attrs }) {
                             </li>
                           ))}
                         </ul>
-                        <ProjectDetails row={row} />
+                        {attrs.sponsor ? null : <ProjectDetails row={row} />}
                       </div>
                     </div>
                   </article>
@@ -1217,6 +1225,47 @@ function AdmissionsPanel({ attrs }: BlockProps) {
   )
 }
 
+function Highlight({ items }: BlockProps) {
+  const item = items[0]
+  if (!item) return null
+  const areas = Array.isArray(item.areas) ? item.areas.filter((area): area is string => typeof area === 'string' && area.trim().length > 0) : []
+  const href = publicText(str(item, 'cta_href'))
+  return (
+    <aside className="my-8 rounded-lg border border-primary/25 bg-primary-50 p-6 md:p-8">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        {str(item, 'kicker') ? (
+          <p className="text-sm font-medium uppercase tracking-wide text-primary">{str(item, 'kicker')}</p>
+        ) : null}
+        {str(item, 'deadline') ? (
+          <p className="text-sm font-medium text-ink">Open until {str(item, 'deadline')}</p>
+        ) : null}
+      </div>
+      {str(item, 'title') ? (
+        <h2 className="mt-2 font-heading text-[28px] font-semibold leading-snug text-ink md:text-[32px]">{str(item, 'title')}</h2>
+      ) : null}
+      {str(item, 'text') ? <p className="mt-3 max-w-3xl">{str(item, 'text')}</p> : null}
+      {areas.length ? (
+        <ul className="mt-5 grid list-none gap-2 p-0 sm:grid-cols-2">
+          {areas.map((area, index) => (
+            <li
+              key={area}
+              className={`rounded-md border border-line/80 bg-surface px-3 py-2 text-sm leading-snug text-ink ${index === 0 ? 'sm:col-span-2' : ''}`}
+            >
+              {area}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {str(item, 'note') ? <p className="mt-4 text-sm">{str(item, 'note')}</p> : null}
+      {href && str(item, 'cta_label') ? (
+        <div className="mt-5">
+          <Button href={href}>{str(item, 'cta_label')}</Button>
+        </div>
+      ) : null}
+    </aside>
+  )
+}
+
 function IncentiveHighlights({ attrs }: BlockProps) {
   const tiles = incentiveTiles()
   if (!tiles.length) return <EmptyNote text={attrs.empty} />
@@ -1555,6 +1604,7 @@ export const BLOCKS: Record<ComponentName, (props: BlockProps) => ReactNode> = {
   'opportunities-band': Opportunities,
   'admissions-panel': AdmissionsPanel,
   'incentive-highlights': IncentiveHighlights,
+  highlight: Highlight,
   'audience-cards': AudienceCards,
   'programme-cards': ProgrammeCards,
   'key-facts': KeyFacts,

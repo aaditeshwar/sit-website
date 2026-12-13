@@ -8,7 +8,7 @@ description: "How to apply to the PhD, MS (Research) and M.Tech. programmes at S
 
 ## How to apply
 
-Apply through the **Admissions** section of the [IIT Delhi website](https://home.iitd.ac.in/).
+Apply through the **Admissions** section of the [IIT Delhi website](https://home.iitd.ac.in/pg-admissions.php).
 
 | Programme | When | Process |
 |---|---|---|
