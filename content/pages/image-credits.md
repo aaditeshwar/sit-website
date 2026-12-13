@@ -10,6 +10,8 @@ Photographs from [core-stack.org](https://core-stack.org/), [assistech.iitd.ac.i
 
 Wikimedia Commons images are used under the licences below. Adaptations include cropping, resizing and, where noted in `assets/images/CREDITS.csv`, combining photographs into one banner.
 
+The contact-page map is made from [OpenStreetMap](https://www.openstreetmap.org/copyright) tiles, © OpenStreetMap contributors, [ODbL](https://opendatacommons.org/licenses/odbl/).
+
 | Image | Credit |
 |---|---|
 | Gram Vaani banner | “[Tamil rural woman with a mobile phone facility](https://commons.wikimedia.org/wiki/File:Tamil_rural_woman_with_a_mobile_phone_facility.jpg)” by Ammalu, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The banner also includes a community-radio studio, a phone call, broadcast equipment, and equipment repair. |

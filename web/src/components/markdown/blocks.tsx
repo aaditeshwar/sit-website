@@ -1569,15 +1569,64 @@ function ContactCard({ attrs }: BlockProps) {
 
 function MapBlock({ attrs }: BlockProps) {
   const src = attrs.source?.endsWith('map_embed') || !attrs.source ? site.contact.map_embed : ''
+  const placeUrl =
+    'https://www.google.com/maps/search/?api=1&query=Amar%20Nath%20and%20Shashi%20Khosla%20School%20of%20Information%20Technology'
+  const [embed, setEmbed] = useState(false)
+  useEffect(() => {
+    if (!src) return
+    let blocked = false
+    const onCsp = (event: SecurityPolicyViolationEvent) => {
+      if (event.violatedDirective.includes('frame-src')) blocked = true
+    }
+    document.addEventListener('securitypolicyviolation', onCsp)
+    const probe = document.createElement('iframe')
+    probe.src = src
+    probe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin')
+    probe.style.cssText = 'position:absolute;width:0;height:0;border:0;opacity:0;pointer-events:none'
+    document.body.appendChild(probe)
+    const timer = window.setTimeout(() => {
+      document.removeEventListener('securitypolicyviolation', onCsp)
+      probe.remove()
+      if (!blocked) setEmbed(true)
+    }, 200)
+    return () => {
+      window.clearTimeout(timer)
+      document.removeEventListener('securitypolicyviolation', onCsp)
+      probe.remove()
+    }
+  }, [src])
   if (!src) return null
+  if (!embed) {
+    return (
+      <div className="my-6 max-w-[600px]">
+        <A href={placeUrl} className="block">
+          <ResponsiveImage
+            src="/images/contact/sit-iitd-map.png"
+            alt="Map of Amar Nath and Shashi Khosla School of Information Technology, IIT Delhi"
+            seed="contact-map"
+            className="h-auto w-full rounded-lg border border-line"
+            sizes="600px"
+          />
+        </A>
+        <p className="mt-2">
+          <A className="text-sm text-primary" href={placeUrl}>
+            Open in Google Maps
+          </A>
+        </p>
+      </div>
+    )
+  }
   return (
     <iframe
-      title="Map of SIT, IIT Delhi"
       src={src}
-      className="h-80 w-full rounded-lg border border-line"
+      width={600}
+      height={450}
+      style={{ border: 0 }}
+      allowFullScreen
       loading="lazy"
       referrerPolicy="strict-origin-when-cross-origin"
-      allowFullScreen
+      title="Map of SIT, IIT Delhi"
+      className="my-6 h-[450px] w-full max-w-[600px]"
     />
   )
 }
