@@ -1568,17 +1568,18 @@ function ContactCard({ attrs }: BlockProps) {
 }
 
 function MapBlock({ attrs }: BlockProps) {
-  const [loaded, setLoaded] = useState(false)
   const src = attrs.source?.endsWith('map_embed') || !attrs.source ? site.contact.map_embed : ''
   if (!src) return null
-  if (!loaded) {
-    return (
-      <button type="button" className="min-h-11 rounded-md border border-line px-4 py-2" onClick={() => setLoaded(true)}>
-        Show map
-      </button>
-    )
-  }
-  return <iframe title="Map" src={src} className="h-80 w-full rounded-lg border border-line" loading="lazy" referrerPolicy="no-referrer" />
+  return (
+    <iframe
+      title="Map of SIT, IIT Delhi"
+      src={src}
+      className="h-80 w-full rounded-lg border border-line"
+      loading="lazy"
+      referrerPolicy="strict-origin-when-cross-origin"
+      allowFullScreen
+    />
+  )
 }
 
 export const BLOCKS: Record<ComponentName, (props: BlockProps) => ReactNode> = {
